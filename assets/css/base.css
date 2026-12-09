@@ -133,6 +133,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   box-shadow: 0 0 0.5rem currentColor;
 }
 
+.nowrap { white-space: nowrap; }
 .mono { font-family: var(--font-mono); letter-spacing: var(--ls-mono); }
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--c-text-muted); }
 .muted { color: var(--c-text-muted); }

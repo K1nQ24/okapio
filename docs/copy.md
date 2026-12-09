@@ -4,9 +4,9 @@ Besitzer: Agent BRAND · Alle `[PLATZHALTER: …]` sind vom Inhaber zu füllen.
 
 ## 0. Meta
 
-- **Title:** Cybersecurity aus einer Hand | okapio · Böblingen & Stuttgart (58 Zeichen; Slogan vorn, Orte für Local SEO)
-- **Meta-Description:** Cybersecurity-Beratung in Böblingen und Stuttgart für Unternehmen jeder Branche. Feste Ansprechpartner statt Ticketsystem. Erstgespräch anfragen.
-- **OG-Title:** Cybersecurity aus einer Hand | okapio · Böblingen & Stuttgart
+- **Title:** Cybersecurity & IT-Sicherheit | okapio · Böblingen & Stuttgart (62 Zeichen; die beiden gesuchten Begriffe vorn, Orte für Local SEO; der Slogan „aus einer Hand“ steht in der Hero-Vorzeile)
+- **Meta-Description:** IT-Sicherheit und Cybersecurity-Beratung in Böblingen und Stuttgart: Risiko Check, NIS2, Audits, Awareness. Feste Ansprechpartner. Erstgespräch anfragen. (153 Zeichen)
+- **OG-Title:** Cybersecurity & IT-Sicherheit | okapio · Böblingen & Stuttgart
 - **OG-Description:** Risiken sichtbar machen, bevor andere sie finden. Infrastruktur, Cloud, Audits und Awareness.
 
 ### Hero-Headline-Varianten
@@ -205,3 +205,9 @@ Auf Wunsch des Inhabers bleibt die Seite branchenneutral. Der Abschnitt „Branc
 - Warum okapio: vierter Punkt „04 Datensouveränität.“
 - FAQ: neue Frage „Wo werden unsere Daten gespeichert?“ (jetzt 11 Fragen).
 - Bewusst nicht behauptet: „Daten verlassen Deutschland nie“ oder „kein Zugriff aus Drittstaaten“. Die Aussage bezieht sich nur auf das Hosting der Werkzeuge. Vor Livegang prüfen, ob sie auch für eingesetzte Dienste (z. B. KI-Anbieter der Nachweisprüfung) stimmt.
+
+
+## Suchbegriffe (Dezember 2026)
+- Aufgenommen, weil danach gesucht wird: **IT-Sicherheit** (Title, Description, Hero, Risiko Check, Footer, JSON-LD), **NIS2-Beratung** (Leistung 02, FAQ „Beraten Sie zu NIS2?“), **Penetrationstests**.
+- **Penetrationstests werden nur koordiniert, nicht selbst durchgeführt:** Leistung 05 „Koordination von Penetrationstests mit spezialisierten Prüfern“ und FAQ „Führen Sie Penetrationstests durch?“ („Wir koordinieren … Den Test selbst führt der Prüfer durch.“). Nie als eigene Leistung formulieren.
+- Bewusst nicht aufgenommen: „IT-Dienstleistung“ (passt nicht zur Positionierung als Sicherheitsberatung).
