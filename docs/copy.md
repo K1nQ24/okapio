@@ -197,7 +197,7 @@ Auf Wunsch des Inhabers bleibt die Seite branchenneutral. Der Abschnitt „Branc
 - Meta-Description: „Cybersecurity-Beratung in Böblingen und Stuttgart für Unternehmen jeder Branche. Feste Ansprechpartner statt Ticketsystem. Erstgespräch anfragen."
 - Hero-Lead: „okapio berät Unternehmen zu Risiko Check, Infrastruktur, Cloud, Awareness sowie KI und Automatisierung. …"
 - FAQ „Für welche Unternehmen arbeiten Sie?": „Für Unternehmen aus allen Branchen, vor Ort in der Region Stuttgart und remote in ganz Baden-Württemberg."
-- Praxis / Team: „Über 10 Jahre Erfahrung in der IT (für Unternehmen in der Region)."
+- Praxis / Team: „Über 15 Jahre Erfahrung in der IT (für Unternehmen in der Region)."
 
 
 ## Hosted in Germany / Datensouveränität (Oktober 2026)
