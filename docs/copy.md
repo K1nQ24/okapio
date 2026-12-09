@@ -5,7 +5,7 @@ Besitzer: Agent BRAND · Alle `[PLATZHALTER: …]` sind vom Inhaber zu füllen.
 ## 0. Meta
 
 - **Title:** Cybersecurity & IT-Sicherheit | okapio · Böblingen & Stuttgart (62 Zeichen; die beiden gesuchten Begriffe vorn, Orte für Local SEO; der Slogan „aus einer Hand“ steht in der Hero-Vorzeile)
-- **Meta-Description:** IT-Sicherheit und Cybersecurity-Beratung in Böblingen und Stuttgart: Risiko Check, NIS2, Audits, Awareness. Feste Ansprechpartner. Erstgespräch anfragen. (153 Zeichen)
+- **Meta-Description:** IT-Sicherheit und Cybersecurity-Beratung für Böblingen und Stuttgart: Risiko Check, NIS2, Audits, Awareness. Feste Ansprechpartner. Erstgespräch anfragen. (154 Zeichen)
 - **OG-Title:** Cybersecurity & IT-Sicherheit | okapio · Böblingen & Stuttgart
 - **OG-Description:** Risiken sichtbar machen, bevor andere sie finden. Infrastruktur, Cloud, Audits und Awareness.
 
@@ -76,7 +76,7 @@ Der H1 enthält als kleine Vorzeile das Markenversprechen: **Cybersecurity – a
 
 ## 5. Warum okapio
 - H2: **Nah dran. Konkret. Mit festen Ansprechpartnern.**
-- Punkt 1 – **Nähe.** Wir sitzen in Böblingen. Termine vor Ort in der Region Stuttgart sind der Normalfall, nicht die Ausnahme.
+- Punkt 1 – **Nähe.** Wir sitzen in Waldenbuch, südlich von Stuttgart. Termine vor Ort in Böblingen, Stuttgart und Umgebung sind der Normalfall, nicht die Ausnahme.
 - Punkt 2 – **Praxis.** [PLATZHALTER: Konkrete Praxiserfahrung des Teams in 2 bis 3 Sätzen, z. B. frühere Rollen und Branchen, ohne Kundennamen.]
 - Punkt 3 – **Feste Ansprechpartner.** Sie haben einen Namen und eine Telefonnummer, kein Ticket. Wer Ihr Projekt startet, führt es auch zu Ende.
 - Fakten-Zeile (strukturelle Zahlen, keine Statistik):
@@ -98,8 +98,8 @@ Der H1 enthält als kleine Vorzeile das Markenversprechen: **Cybersecurity – a
 - **Mittelstand.** Kleine IT-Teams, viele Aufgaben, neue Pflichten wie NIS2. Wir priorisieren pragmatisch und arbeiten mit dem, was Sie haben.
 
 ## 8. Region
-- H2: **Aus Böblingen für die Region Stuttgart.**
-- Text: Wir arbeiten vor Ort in Böblingen, Sindelfingen, Stuttgart, Leonberg, Herrenberg, Esslingen und Umgebung. Für Themen, die es zulassen, arbeiten wir auch remote in ganz Baden-Württemberg.
+- H2: **Aus Waldenbuch für die Region Stuttgart.**
+- Text: Wir arbeiten vor Ort in Waldenbuch, Böblingen, Sindelfingen, Stuttgart, Leonberg, Herrenberg, Esslingen und Umgebung. Für Themen, die es zulassen, arbeiten wir auch remote in ganz Baden-Württemberg.
 - Adresse: [PLATZHALTER: Straße, PLZ Böblingen]
 - Kartenhinweis: Schematische Darstellung, nicht maßstäblich.
 
@@ -168,7 +168,7 @@ Der H1 enthält als kleine Vorzeile das Markenversprechen: **Cybersecurity – a
 | Automotive-Icon | Fahrzeug in Seitenansicht, schematisch. |
 | SaaS-Icon | Zwei Fenster mit Cloud-Symbol. |
 | Mittelstand-Icon | Drei Gebäude in unterschiedlicher Höhe. |
-| Regionsgrafik | Abstrakte Karte der Region mit Punkten für Böblingen und Stuttgart. Nicht maßstäblich. |
+| Regionsgrafik | Abstrakte Karte der Region mit Punkten für Waldenbuch (Standort), Böblingen und Stuttgart. Nicht maßstäblich. |
 | Trenner, Streifen | dekorativ, `aria-hidden` |
 
 
@@ -197,7 +197,7 @@ Auf Wunsch des Inhabers bleibt die Seite branchenneutral. Der Abschnitt „Branc
 - Meta-Description: „Cybersecurity-Beratung in Böblingen und Stuttgart für Unternehmen jeder Branche. Feste Ansprechpartner statt Ticketsystem. Erstgespräch anfragen."
 - Hero-Lead: „okapio berät Unternehmen zu Risiko Check, Infrastruktur, Cloud, Awareness sowie KI und Automatisierung. …"
 - FAQ „Für welche Unternehmen arbeiten Sie?": „Für Unternehmen aus allen Branchen, vor Ort in der Region Stuttgart und remote in ganz Baden-Württemberg."
-- Praxis / Team: „Über 10 Jahre Erfahrung in der IT (für Unternehmen in der Region)."
+- Praxis / Team: „Über 15 Jahre Erfahrung in der IT (für Unternehmen in der Region)."
 
 
 ## Hosted in Germany / Datensouveränität (Oktober 2026)
@@ -211,3 +211,7 @@ Auf Wunsch des Inhabers bleibt die Seite branchenneutral. Der Abschnitt „Branc
 - Aufgenommen, weil danach gesucht wird: **IT-Sicherheit** (Title, Description, Hero, Risiko Check, Footer, JSON-LD), **NIS2-Beratung** (Leistung 02, FAQ „Beraten Sie zu NIS2?“), **Penetrationstests**.
 - **Penetrationstests werden nur koordiniert, nicht selbst durchgeführt:** Leistung 05 „Koordination von Penetrationstests mit spezialisierten Prüfern“ und FAQ „Führen Sie Penetrationstests durch?“ („Wir koordinieren … Den Test selbst führt der Prüfer durch.“). Nie als eigene Leistung formulieren.
 - Bewusst nicht aufgenommen: „IT-Dienstleistung“ (passt nicht zur Positionierung als Sicherheitsberatung).
+
+## Standort (Dezember 2026)
+- **Standort ist Waldenbuch** (Brühlweg 22, 71111 Waldenbuch), wie im Impressum und im Google-Unternehmensprofil. Böblingen, Stuttgart, Sindelfingen, Leonberg, Herrenberg und Esslingen sind **Einsatzgebiet**, nicht Standort.
+- Title und Description nennen Böblingen und Stuttgart als Einsatzgebiet („für Böblingen und Stuttgart“), nicht als Sitz. Name, Adresse und Telefon müssen überall (Seite, Impressum, Unternehmensprofil, Verzeichnisse) identisch sein.

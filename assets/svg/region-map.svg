@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="ill-region-map" viewBox="0 0 560 440" role="img" aria-labelledby="ill-region-map-title ill-region-map-desc" fill="none" stroke="var(--ill-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <title id="ill-region-map-title">Schematische Karte der Region Stuttgart</title>
-  <desc id="ill-region-map-desc">Abstrakte, nicht maßstäbliche Karte mit Höhenlinien und einem Flusslauf. Markiert sind Böblingen (Standort), Stuttgart, Sindelfingen, Leonberg, Herrenberg, Esslingen und Ludwigsburg.</desc>
+  <desc id="ill-region-map-desc">Abstrakte, nicht maßstäbliche Karte mit Höhenlinien und einem Flusslauf. Markiert sind Waldenbuch (Standort), Böblingen, Stuttgart, Sindelfingen, Leonberg, Herrenberg, Esslingen und Ludwigsburg.</desc>
 
   <!-- Höhenlinien (abstrakt) -->
   <g id="rg-contours" data-stagger="fade" stroke="var(--ill-line-soft)" stroke-width="1.5">
@@ -13,22 +13,24 @@
   <!-- Fluss (schematisch) -->
   <path id="rg-river" pathLength="1" data-draw stroke="var(--ill-safe)" stroke-width="2.5" opacity="0.7" d="M330 20C350 70 300 96 336 150s70 40 76 84 26 60 60 96 40 50 52 90"/>
 
-  <!-- Einzugsgebiet um Böblingen -->
-  <circle id="rg-service-area" data-pop cx="205" cy="300" r="96" stroke="var(--ill-risk)" stroke-dasharray="4 8"/>
+  <!-- Einzugsgebiet um Waldenbuch -->
+  <circle id="rg-service-area" data-pop cx="293" cy="344" r="96" stroke="var(--ill-risk)" stroke-dasharray="4 8"/>
 
   <!-- Verbindungen zum Standort -->
   <g id="rg-routes" data-stagger="fade" stroke="var(--ill-line)" stroke-dasharray="3 7">
-    <path id="rg-r-stuttgart" d="M205 300L330 190"/>
-    <path id="rg-r-sindelfingen" d="M205 300L195 268"/>
-    <path id="rg-r-leonberg" d="M205 300L205 168"/>
-    <path id="rg-r-herrenberg" d="M205 300L100 390"/>
-    <path id="rg-r-esslingen" d="M205 300L426 234"/>
+    <path id="rg-r-boeblingen" d="M293 344L205 300"/>
+    <path id="rg-r-stuttgart" d="M293 344L330 190"/>
+    <path id="rg-r-sindelfingen" d="M293 344L195 268"/>
+    <path id="rg-r-leonberg" d="M293 344L205 168"/>
+    <path id="rg-r-herrenberg" d="M293 344L100 390"/>
+    <path id="rg-r-esslingen" d="M293 344L426 234"/>
     <path id="rg-r-ludwigsburg" d="M330 190L338 60"/>
   </g>
 
   <!-- Orte -->
   <g id="rg-towns" data-stagger="fade" fill="var(--ill-surface)">
     <g id="rg-town-stuttgart" transform="translate(330 190)"><circle r="12" stroke="var(--ill-ink)" stroke-width="2"/><circle r="4" fill="var(--ill-ink)" stroke="none"/></g>
+    <g id="rg-town-boeblingen" transform="translate(205 300)"><circle r="6"/></g>
     <g id="rg-town-sindelfingen" transform="translate(195 268)"><circle r="6"/></g>
     <g id="rg-town-leonberg" transform="translate(205 168)"><circle r="6"/></g>
     <g id="rg-town-herrenberg" transform="translate(100 390)"><circle r="6"/></g>
@@ -36,8 +38,8 @@
     <g id="rg-town-ludwigsburg" transform="translate(338 60)"><circle r="6"/></g>
   </g>
 
-  <!-- Standort Böblingen -->
-  <g id="rg-pin" transform="translate(205 300)">
+  <!-- Standort Waldenbuch -->
+  <g id="rg-pin" transform="translate(293 344)">
     <circle id="rg-pin-pulse" r="18" stroke="var(--ill-risk)" stroke-width="2" opacity="0.5"/>
     <circle r="11" fill="var(--ill-risk)" stroke="none"/>
     <circle r="4" fill="var(--ill-surface)" stroke="none"/>
@@ -45,7 +47,8 @@
 
   <g id="rg-labels" data-fade fill="var(--ill-muted)" stroke="none" font-family="var(--font-text)" font-size="13" font-weight="600">
     <text x="348" y="182">Stuttgart</text>
-    <text x="224" y="324" fill="var(--ill-ink)" font-weight="800" font-size="14.5">Böblingen</text>
+    <text x="312" y="372" fill="var(--ill-ink)" font-weight="800" font-size="14.5">Waldenbuch</text>
+    <text x="190" y="306" text-anchor="end">Böblingen</text>
     <text x="148" y="255" text-anchor="end">Sindelfingen</text>
     <text x="221" y="164">Leonberg</text>
     <text x="118" y="410">Herrenberg</text>
