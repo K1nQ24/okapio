@@ -58,6 +58,9 @@ const MAX_EMAIL   = 200;
 const MAX_MESSAGE = 4000;
 
 const RATE_MAX    = 5;     // Anfragen pro Fenster und (gehashter) IP
+const POW_MAX_NUMBER = 60000; // Rechenaufgabe: höchste Zahl, die der Browser durchprobieren muss (ca. 1 bis 3 Sekunden)
+const POW_MIN_AGE    = 3;     // Sekunden zwischen Ausgabe der Aufgabe und Absenden (Menschen brauchen länger)
+const POW_MAX_AGE    = 7200;  // Aufgabe verfällt nach 2 Stunden
 const RATE_MAX_TO = 2;     // Bestätigungs-Mails pro Fenster und (gehashter) Empfänger-Adresse (gegen Mail-Bombing Dritter)
 const RATE_WINDOW = 3600;  // Sekunden
 
@@ -194,7 +197,87 @@ function rate_limited(string $scope, string $id, int $max): bool
     return $limited;
 }
 
+/**
+ * Rechenaufgabe gegen Bots (Proof-of-Work, ohne Cookies und ohne Fremddienst): Der Server gibt eine signierte Aufgabe aus
+ * (finde die Zahl n, für die sha256(salt . n) = challenge gilt). Der Browser löst sie im Hintergrund und schickt das Ergebnis
+ * mit. Einfache Bots, die das Formular direkt ansprechen, haben weder Aufgabe noch Ergebnis; Mehrfachnutzung ist ausgeschlossen.
+ * Das Geheimnis wird aus den Zugangsdaten abgeleitet (oder 'form_secret' in der Konfiguration).
+ */
+function form_secret(array $config): string
+{
+    $base = (isset($config['form_secret']) && is_string($config['form_secret']) && $config['form_secret'] !== '')
+        ? $config['form_secret']
+        : (string)($config['smtp_pass'] ?? '') . '|' . (string)($config['smtp_user'] ?? '');
+    return hash_hmac('sha256', 'okapio-form-v1', $base);
+}
+
+function pow_issue(string $secret): array
+{
+    $salt      = bin2hex(random_bytes(12)) . '?t=' . time();
+    $challenge = hash('sha256', $salt . random_int(2000, POW_MAX_NUMBER));
+    return [
+        'salt'      => $salt,
+        'challenge' => $challenge,
+        'signature' => hash_hmac('sha256', $challenge . '|' . $salt, $secret),
+        'maxnumber' => POW_MAX_NUMBER,
+    ];
+}
+
+function pow_valid(string $secret, mixed $raw): bool
+{
+    if (!is_string($raw) || $raw === '' || strlen($raw) > 2000) {
+        return false;
+    }
+    $json = base64_decode($raw, true);
+    $p    = is_string($json) ? json_decode($json, true) : null;
+    if (!is_array($p)) {
+        return false;
+    }
+    foreach (['salt', 'challenge', 'signature'] as $k) {
+        if (!isset($p[$k]) || !is_string($p[$k])) {
+            return false;
+        }
+    }
+    if (!isset($p['number']) || !is_int($p['number']) || $p['number'] < 0 || $p['number'] > POW_MAX_NUMBER) {
+        return false;
+    }
+    if (!hash_equals(hash_hmac('sha256', $p['challenge'] . '|' . $p['salt'], $secret), $p['signature'])
+        || !hash_equals($p['challenge'], hash('sha256', $p['salt'] . $p['number']))
+        || !preg_match('/\?t=(\d{10})$/', $p['salt'], $m)) {
+        return false;
+    }
+    $age = time() - (int)$m[1];
+    if ($age < POW_MIN_AGE || $age > POW_MAX_AGE) {
+        return false;
+    }
+    // Einmalig verwendbar. Der Dateiname ist sicher: $p['challenge'] ist nach den Prüfungen oben ein SHA-256-Hex-Wert.
+    foreach (glob(sys_get_temp_dir() . '/okapio_pow_*') ?: [] as $old) {
+        $mtime = @filemtime($old);
+        if ($mtime !== false && $mtime < time() - POW_MAX_AGE - 60) {
+            @unlink($old);
+        }
+    }
+    $fh = @fopen(sys_get_temp_dir() . '/okapio_pow_' . $p['challenge'], 'x');
+    if ($fh === false) {
+        return false;
+    }
+    fclose($fh);
+    return true;
+}
+
 // ---------- Ablauf ----------
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['challenge'])) {
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    if (!same_origin() || !empty($configMissing) || !is_string($CONFIG['smtp_pass'] ?? null) || $CONFIG['smtp_pass'] === '') {
+        http_response_code(503);
+        exit;
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(pow_issue(form_secret($CONFIG)));
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     http_response_code(405);
@@ -244,6 +327,12 @@ if ($name === null || $name === ''
     || $message === null || $message === ''
     || !$consent) {
     respond(REDIRECT_INVALID);
+}
+
+// Rechenaufgabe gelöst? (Bots ohne JavaScript oder ohne Aufgabe scheitern hier)
+if (!pow_valid(form_secret($CONFIG), $_POST['pow'] ?? null)) {
+    log_reason('Rechenaufgabe fehlt oder ungültig (vermutlich Bot oder JavaScript aus)');
+    respond(REDIRECT_ERROR);
 }
 
 // Zwei Mails im selben Design (assets/php/mail-template.php): Benachrichtigung an uns, Bestätigung an die anfragende Person.

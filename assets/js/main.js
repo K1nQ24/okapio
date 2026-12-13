@@ -155,6 +155,60 @@
       return true;
     }
 
+    /* Rechenaufgabe gegen Bots (Gegenstück: kontakt.php, pow_issue/pow_valid). Wird erst geholt, wenn jemand das Formular
+       ansteuert, und im Hintergrund gelöst: sha256(salt + n) = challenge. Ohne Cookies, ohne Fremddienst. */
+    var powField = form.querySelector('[data-pow]'), powPromise = null, powStarted = 0, POW_MIN_MS = 3600;
+    function solvePow() {
+      if (powPromise) { return powPromise; }
+      if (!powField || !window.fetch || !window.TextEncoder || !window.crypto || !window.crypto.subtle) { powPromise = Promise.resolve(); return powPromise; }
+      powStarted = Date.now();
+      powPromise = window.fetch(form.action + (form.action.indexOf('?') > -1 ? '&' : '?') + 'challenge=1', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (c) {
+          var enc = new window.TextEncoder(), target = [], i, n = 0, STEP = 400;
+          for (i = 0; i < 32; i += 1) { target.push(parseInt(c.challenge.substr(i * 2, 2), 16)); }
+          function hit(buf) {
+            var a = new Uint8Array(buf), j;
+            for (j = 0; j < 32; j += 1) { if (a[j] !== target[j]) { return false; } }
+            return true;
+          }
+          return new Promise(function (resolve, reject) {
+            (function run() {
+              var batch = [], k;
+              for (k = 0; k < STEP && n <= c.maxnumber; k += 1, n += 1) {
+                batch.push((function (num) {
+                  return window.crypto.subtle.digest('SHA-256', enc.encode(c.salt + num)).then(function (buf) { return hit(buf) ? num : -1; });
+                }(n)));
+              }
+              if (!batch.length) { reject(new Error('keine Lösung')); return; }
+              Promise.all(batch).then(function (res) {
+                var found = res.filter(function (x) { return x >= 0; });
+                if (found.length) {
+                  powField.value = window.btoa(JSON.stringify({ salt: c.salt, challenge: c.challenge, signature: c.signature, number: found[0] }));
+                  resolve();
+                } else { window.setTimeout(run, 0); }
+              }, reject);
+            }());
+          });
+        })
+        .then(null, function () { powPromise = null; });
+      return powPromise;
+    }
+    form.addEventListener('focusin', solvePow);
+    form.addEventListener('pointerdown', solvePow);
+    if (window.IntersectionObserver) {
+      var powWatch = new window.IntersectionObserver(function (entries) {
+        if (entries[0] && entries[0].isIntersecting) { solvePow(); powWatch.disconnect(); }
+      }, { rootMargin: '200px' });
+      powWatch.observe(form);
+    }
+    function whenReady() {
+      return solvePow().then(function () {
+        var wait = POW_MIN_MS - (Date.now() - powStarted);
+        return wait > 0 ? new Promise(function (r) { window.setTimeout(r, wait); }) : null;
+      });
+    }
+
     var inputs = $all('input[required], textarea[required]', form);
     inputs.forEach(function (input) {
       input.addEventListener('input', function () { if (isValid(input)) { setError(input, false); } });
@@ -191,7 +245,7 @@
       }
       if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
       if (live) { live.hidden = true; }
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      whenReady().then(function () { return fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' }); })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           var kind = data && (data.status === 'ok' || data.status === 'invalid') ? data.status : 'error';
